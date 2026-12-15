@@ -1,4 +1,4 @@
-import { servicioLogin } from "./servicioLogin";
+import { solicitarConSesion } from "./servicioLogin";
 
 const ACTIVIDADES_API_URL =
   import.meta.env.VITE_ACTIVIDADES_API_URL || "http://localhost:8082/api";
@@ -7,16 +7,9 @@ const RUTA_ADMIN_CITAS = `${ACTIVIDADES_API_URL}/v1/admin/citas`;
 const RUTA_VETERINARIO_CITAS = `${ACTIVIDADES_API_URL}/v1/veterinario/citas`;
 
 async function solicitar(ruta, opciones = {}, rutaBase = RUTA_CITAS) {
-  const token = servicioLogin.obtenerToken();
-  const headers = { "Content-Type": "application/json", ...opciones.headers };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-
   let respuesta;
   try {
-    respuesta = await fetch(`${rutaBase}${ruta}`, { ...opciones, headers });
+    respuesta = await solicitarConSesion(`${rutaBase}${ruta}`, opciones);
   } catch {
     throw new Error("No se pudo conectar con el servicio de citas.");
   }

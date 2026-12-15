@@ -1,10 +1,16 @@
-import React, { createContext, useContext, useState } from "react";
-import { servicioLogin } from "../services/servicioLogin";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { EVENTO_SESION_EXPIRADA, servicioLogin } from "../services/servicioLogin";
 
 const ContextoSesion = createContext();
 
 export const ProveedorSesion = ({ children }) => {
   const [usuario, setUsuario] = useState(() => servicioLogin.obtenerUsuarioActual());
+
+  useEffect(() => {
+    const manejarSesionExpirada = () => setUsuario(null);
+    window.addEventListener(EVENTO_SESION_EXPIRADA, manejarSesionExpirada);
+    return () => window.removeEventListener(EVENTO_SESION_EXPIRADA, manejarSesionExpirada);
+  }, []);
 
   const ingresar = async (correo, clave) => {
     const usuarioAutenticado = await servicioLogin.iniciarSesion(correo, clave);

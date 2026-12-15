@@ -1,5 +1,82 @@
 const CLAVE_SESION_ACTUAL = "usuario_actual";
 const AUTH_API_URL = import.meta.env.VITE_AUTH_API_URL || "http://localhost:8081/api";
+export const EVENTO_SESION_EXPIRADA = "sesion:expirada";
+
+let renovacionEnCurso = null;
+
+const opcionesConToken = (opciones, token) => ({
+  ...opciones,
+  headers: {
+    "Content-Type": "application/json",
+    ...opciones.headers,
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  }
+});
+
+const expirarSesion = (refreshToken) => {
+  const sesionActual = servicioLogin.obtenerUsuarioActual();
+  if (!sesionActual || sesionActual.refreshToken !== refreshToken) return;
+
+  servicioLogin.cerrarSesion();
+  window.dispatchEvent(new Event(EVENTO_SESION_EXPIRADA));
+};
+
+const renovarSesion = () => {
+  if (renovacionEnCurso) return renovacionEnCurso;
+
+  const sesionInicial = servicioLogin.obtenerUsuarioActual();
+  const refreshToken = sesionInicial?.refreshToken;
+  if (!refreshToken) {
+    expirarSesion(refreshToken);
+    return Promise.resolve(false);
+  }
+
+  renovacionEnCurso = (async () => {
+    let respuesta;
+    try {
+      respuesta = await fetch(`${AUTH_API_URL}/auth/renovar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refreshToken })
+      });
+    } catch {
+      return false;
+    }
+    const nuevaSesion = await respuesta.json().catch(() => ({}));
+    const sesionActual = servicioLogin.obtenerUsuarioActual();
+
+    // Evita restaurar una sesión que se cerró o cambió mientras se renovaba.
+    if (sesionActual?.refreshToken !== refreshToken) return false;
+    if (!respuesta.ok || !nuevaSesion.token || !nuevaSesion.refreshToken) {
+      expirarSesion(refreshToken);
+      return false;
+    }
+
+    sessionStorage.setItem(CLAVE_SESION_ACTUAL, JSON.stringify(nuevaSesion));
+    return true;
+  })().finally(() => {
+    renovacionEnCurso = null;
+  });
+
+  return renovacionEnCurso;
+};
+
+export const solicitarConSesion = async (url, opciones = {}) => {
+  const tokenInicial = servicioLogin.obtenerToken();
+  const respuesta = await fetch(url, opcionesConToken(opciones, tokenInicial));
+  if (respuesta.status !== 401 || !tokenInicial) return respuesta;
+
+  const sesionRenovada = await renovarSesion();
+  if (!sesionRenovada) return respuesta;
+
+  const nuevoToken = servicioLogin.obtenerToken();
+  const respuestaReintentada = await fetch(url, opcionesConToken(opciones, nuevoToken));
+  if (respuestaReintentada.status === 401) {
+    const sesionActual = servicioLogin.obtenerUsuarioActual();
+    expirarSesion(sesionActual?.refreshToken);
+  }
+  return respuestaReintentada;
+};
 
 export const REGIONES_Y_COMUNAS = [
   {
@@ -36,14 +113,6 @@ export const esAdministrador = (usuario) => {
 export const obtenerComunasPorRegion = (nombreRegion) => {
   const regionEncontrada = REGIONES_Y_COMUNAS.find((r) => r.region === nombreRegion);
   return regionEncontrada ? regionEncontrada.comunas : [];
-};
-
-const cabecerasConToken = () => {
-  const token = servicioLogin.obtenerToken();
-  return {
-    "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {})
-  };
 };
 
 export const servicioLogin = {
@@ -99,10 +168,7 @@ export const servicioLogin = {
   },
 
   async listarUsuariosAdmin() {
-    const respuesta = await fetch(`${AUTH_API_URL}/admin/usuarios`, {
-      method: "GET",
-      headers: cabecerasConToken()
-    });
+    const respuesta = await solicitarConSesion(`${AUTH_API_URL}/admin/usuarios`);
     const data = await respuesta.json().catch(() => ([]));
     if (!respuesta.ok) {
       throw new Error(data.mensaje || "No se pudo obtener la lista de usuarios.");
@@ -111,9 +177,8 @@ export const servicioLogin = {
   },
 
   async crearUsuarioAdmin(datosUsuario) {
-    const respuesta = await fetch(`${AUTH_API_URL}/admin/usuarios`, {
+    const respuesta = await solicitarConSesion(`${AUTH_API_URL}/admin/usuarios`, {
       method: "POST",
-      headers: cabecerasConToken(),
       body: JSON.stringify(datosUsuario)
     });
     const data = await respuesta.json().catch(() => ({}));
@@ -124,9 +189,8 @@ export const servicioLogin = {
   },
 
   async editarUsuarioAdmin(id, datosUsuario) {
-    const respuesta = await fetch(`${AUTH_API_URL}/admin/usuarios/${id}`, {
+    const respuesta = await solicitarConSesion(`${AUTH_API_URL}/admin/usuarios/${id}`, {
       method: "PUT",
-      headers: cabecerasConToken(),
       body: JSON.stringify(datosUsuario)
     });
     const data = await respuesta.json().catch(() => ({}));
@@ -137,9 +201,8 @@ export const servicioLogin = {
   },
 
   async cambiarEstadoUsuarioAdmin(id, activo) {
-    const respuesta = await fetch(`${AUTH_API_URL}/admin/usuarios/${id}/estado`, {
+    const respuesta = await solicitarConSesion(`${AUTH_API_URL}/admin/usuarios/${id}/estado`, {
       method: "PATCH",
-      headers: cabecerasConToken(),
       body: JSON.stringify({ activo })
     });
     const data = await respuesta.json().catch(() => ({}));
