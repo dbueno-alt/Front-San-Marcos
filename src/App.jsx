@@ -17,6 +17,7 @@ import { VeterinarioAtenciones } from "./pages/VeterinarioAtenciones";
 import Catalogo from "./pages/Catalogo";
 import Citas from "./pages/Citas";
 import Inicio from "./pages/Inicio";
+import Multimedia from "./pages/Multimedia";
 import NoEncontrada from "./pages/NoEncontrada";
 import Nosotros from "./pages/Nosotros";
 import Ubicacion from "./pages/Ubicacion";
@@ -43,6 +44,7 @@ export default function App() {
         {/* Rutas Públicas */}
         <Route path="/" element={<Inicio />} />
         <Route path="/nosotros" element={<Nosotros />} />
+        <Route path="/multimedia" element={<Multimedia />} />
 
         {/* Catálogo: habilitado para clientes (USER) y personal de la clínica */}
         <Route element={<RutaProtegida rolesPermitidos={ROLES_CATALOGO} />}>

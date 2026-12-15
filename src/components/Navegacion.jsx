@@ -33,6 +33,9 @@ function Navegacion() {
             <Nav.Link as={NavLink} to="/nosotros">
               Nosotros
             </Nav.Link>
+            <Nav.Link as={NavLink} to="/multimedia">
+              Multimedia
+            </Nav.Link>
           </Nav>
 
           {/* Opciones de Autenticación y Roles */}
