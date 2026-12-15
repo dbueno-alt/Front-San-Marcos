@@ -1,8 +1,6 @@
-import React from "react";
 import { Container, Nav, Navbar, Button } from "react-bootstrap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useSesion } from "../context/ContextoSesion";
-import { puedeVerCatalogo } from "../config/roles";
 
 function Navegacion() {
   const { usuario, salir } = useSesion();
@@ -14,22 +12,14 @@ function Navegacion() {
   };
 
   return (
-    <Navbar expand="lg" bg="light" data-bs-theme="light" className="mb-3">
+    <Navbar expand="lg" data-bs-theme="light" className="site-nav">
       <Container>
-        <Navbar.Brand as={NavLink} to="/">
-          Veterinaria San Marcos
-        </Navbar.Brand>
-
-        <Navbar.Toggle aria-controls="menu-principal" />
+        <Navbar.Toggle aria-controls="menu-principal" aria-label="Abrir menú principal" />
 
         <Navbar.Collapse id="menu-principal">
-          {/* Secciones principales acordadas para la veterinaria */}
-          <Nav className="me-auto">
-            {puedeVerCatalogo(usuario) && (
-              <Nav.Link as={NavLink} to="/catalogo">
-                Catálogo
-              </Nav.Link>
-            )}
+          <Nav className="me-auto site-nav__links" aria-label="Secciones principales">
+            <Nav.Link as={NavLink} to="/" end>Inicio</Nav.Link>
+            <Nav.Link as={NavLink} to="/catalogo">Servicios</Nav.Link>
             <Nav.Link as={NavLink} to="/nosotros">
               Nosotros
             </Nav.Link>
@@ -39,18 +29,14 @@ function Navegacion() {
           </Nav>
 
           {/* Opciones de Autenticación y Roles */}
-          <Nav className="ms-auto align-items-center gap-2">
+          <Nav className="ms-lg-auto align-items-lg-center gap-2 site-nav__account">
             {!usuario ? (
               <>
-                <Nav.Link as={NavLink} to="/login">
-                  <Button variant="outline-primary" size="sm">
-                    Iniciar Sesión
-                  </Button>
+                <Nav.Link as={NavLink} to="/login" className="site-nav__login">
+                  Iniciar sesión
                 </Nav.Link>
-                <Nav.Link as={NavLink} to="/registro">
-                  <Button variant="primary" size="sm">
-                    Registrarse
-                  </Button>
+                <Nav.Link as={NavLink} to="/registro" className="site-nav__register">
+                  Crear cuenta
                 </Nav.Link>
               </>
             ) : (
@@ -63,9 +49,9 @@ function Navegacion() {
                     Mis citas
                   </Nav.Link>
                 )}
-                {usuario.rol === "VETERINARIO" && (
+                {(usuario.rol === "VETERINARIO" || usuario.rol === "ADMIN") && (
                   <Nav.Link as={NavLink} to="/veterinario/atenciones">
-                    Box Médico / Recetas
+                    Atenciones veterinarias
                   </Nav.Link>
                 )}
                 {(usuario.rol === "ADMIN" || usuario.rol === "RECEPCIONISTA") && (
@@ -78,8 +64,10 @@ function Navegacion() {
                     Usuarios y Roles
                   </Nav.Link>
                 )}
-                <Navbar.Text className="me-2">
-                  Hola, <strong>{usuario.nombre}</strong> ({usuario.rol})
+                <Navbar.Text className="site-user-label">
+                  <span>Sesión de</span>
+                  <strong>{usuario.nombre}</strong>
+                  <span className="site-user-role">{usuario.rol}</span>
                 </Navbar.Text>
                 <Button variant="outline-danger" size="sm" onClick={handleSalir}>
                   Cerrar Sesión
