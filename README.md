@@ -53,3 +53,7 @@ npm run build
 ```
 
 La configuración `.env.production` dirige las solicitudes a los prefijos que Nginx reenvía a Auth y Back.
+
+## Despliegue AWS
+
+El procedimiento del proyecto, las unidades systemd y la configuración Nginx están en [docs/despliegue-aws.md](docs/despliegue-aws.md) y [deploy](deploy/).

@@ -1,0 +1,17 @@
+[Unit]
+Description=Veterinaria San Marcos Auth API
+Wants=network-online.target
+After=network-online.target mariadb.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/veterinaria/auth
+EnvironmentFile=/etc/veterinaria/auth.env
+ExecStart=/usr/bin/java -jar /opt/veterinaria/auth/app.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
