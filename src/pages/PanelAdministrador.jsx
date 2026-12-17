@@ -10,6 +10,7 @@ export const PanelAdministrador = () => {
   const [usuarios, setUsuarios] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [errorFormulario, setErrorFormulario] = useState("");
   const [mensaje, setMensaje] = useState("");
 
   // Estado del formulario (Crear / Editar)
@@ -52,6 +53,7 @@ export const PanelAdministrador = () => {
     setRol("RECEPCIONISTA");
     setActivo(true);
     setError("");
+    setErrorFormulario("");
     setMensaje("");
     setMostrarModal(true);
   };
@@ -66,6 +68,7 @@ export const PanelAdministrador = () => {
     setRol(u.rol);
     setActivo(u.activo);
     setError("");
+    setErrorFormulario("");
     setMensaje("");
     setMostrarModal(true);
   };
@@ -73,6 +76,7 @@ export const PanelAdministrador = () => {
   const guardarUsuario = async (e) => {
     e.preventDefault();
     setError("");
+    setErrorFormulario("");
     setMensaje("");
     setGuardando(true);
 
@@ -88,7 +92,7 @@ export const PanelAdministrador = () => {
       setMostrarModal(false);
       await cargarUsuarios();
     } catch (err) {
-      setError(err.message);
+      setErrorFormulario(err.message);
     } finally {
       setGuardando(false);
     }
@@ -184,12 +188,18 @@ export const PanelAdministrador = () => {
         </Card.Body>
       </Card>
 
-      <Modal show={mostrarModal} onHide={() => setMostrarModal(false)}>
+      <Modal
+        show={mostrarModal}
+        onHide={() => {
+          if (!guardando) setMostrarModal(false);
+        }}
+      >
         <Form onSubmit={guardarUsuario}>
           <Modal.Header closeButton>
             <Modal.Title>{usuarioEditando ? "Editar Usuario" : "Crear Nuevo Usuario"}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
+            {errorFormulario && <Alert variant="danger" role="alert">{errorFormulario}</Alert>}
             <Form.Group className="mb-3">
               <Form.Label>Nombre completo</Form.Label>
               <Form.Control type="text" required value={nombre} onChange={(e) => setNombre(e.target.value)} />
@@ -252,7 +262,9 @@ export const PanelAdministrador = () => {
             </Form.Group>
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" onClick={() => setMostrarModal(false)}>Cancelar</Button>
+            <Button variant="secondary" onClick={() => setMostrarModal(false)} disabled={guardando}>
+              Cancelar
+            </Button>
             <Button variant="primary" type="submit" disabled={guardando}>
               {guardando ? "Guardando..." : "Guardar"}
             </Button>
