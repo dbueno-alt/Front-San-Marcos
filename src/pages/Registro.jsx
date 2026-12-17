@@ -44,6 +44,17 @@ export const Registro = () => {
       return;
     }
 
+    const nombreLimpio = nombre.trim();
+    if (nombreLimpio.length < 3 || nombre.length > 100) {
+      setError("El nombre debe tener entre 3 y 100 caracteres.");
+      return;
+    }
+
+    if (clave.length < 6 || clave.length > 64) {
+      setError("La contraseña debe tener entre 6 y 64 caracteres.");
+      return;
+    }
+
     setEnviando(true);
     try {
       await registrar(nombre, correo, clave, region, comuna);
@@ -63,7 +74,7 @@ export const Registro = () => {
             <Card.Body className="p-4">
               <h3 className="text-center mb-4">Registro de Usuario</h3>
 
-              {error && <Alert variant="danger">{error}</Alert>}
+              {error && <Alert variant="danger" role="alert">{error}</Alert>}
 
               <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="nombre">
@@ -73,7 +84,13 @@ export const Registro = () => {
                     placeholder="Juan Pérez"
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
+                    minLength={3}
+                    maxLength={100}
+                    autoComplete="name"
+                    required
+                    disabled={enviando}
                   />
+                  <Form.Text muted>Usa entre 3 y 100 caracteres.</Form.Text>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="correo">
@@ -83,6 +100,9 @@ export const Registro = () => {
                     placeholder="ejemplo@correo.com"
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)}
+                    autoComplete="email"
+                    required
+                    disabled={enviando}
                   />
                 </Form.Group>
 
@@ -93,14 +113,20 @@ export const Registro = () => {
                     placeholder="Crea una contraseña"
                     value={clave}
                     onChange={(e) => setClave(e.target.value)}
+                    minLength={6}
+                    maxLength={64}
+                    autoComplete="new-password"
+                    required
+                    disabled={enviando}
                   />
+                  <Form.Text muted>Usa entre 6 y 64 caracteres.</Form.Text>
                 </Form.Group>
 
                 <Row className="mb-4">
                   <Col md={6}>
                     <Form.Group controlId="region">
                       <Form.Label>Región</Form.Label>
-                      <Form.Select value={region} onChange={handleRegionChange}>
+                      <Form.Select value={region} onChange={handleRegionChange} required disabled={enviando}>
                         <option value="">Selecciona Región</option>
                         {REGIONES_Y_COMUNAS.map((r) => (
                           <option key={r.region} value={r.region}>
@@ -117,7 +143,8 @@ export const Registro = () => {
                       <Form.Select
                         value={comuna}
                         onChange={(e) => setComuna(e.target.value)}
-                        disabled={!region}
+                        disabled={!region || enviando}
+                        required
                       >
                         <option value="">Selecciona Comuna</option>
                         {comunasDisponibles.map((c) => (
