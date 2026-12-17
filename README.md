@@ -57,3 +57,7 @@ La configuración `.env.production` dirige las solicitudes a los prefijos que Ng
 ## Despliegue AWS
 
 El procedimiento del proyecto, las unidades systemd y la configuración Nginx están en [docs/despliegue-aws.md](docs/despliegue-aws.md) y [deploy](deploy/).
+
+## Ubicación de la clínica
+
+La ruta /ubicacion muestra el mapa y las indicaciones cuando estén configuradas las variables VITE_CLINICA_DIRECCION, VITE_CLINICA_LAT y VITE_CLINICA_LNG. Completa esos valores con la dirección y coordenadas confirmadas por el equipo; mientras falten, la página avisa que la ubicación está pendiente. Los valores VITE_ quedan visibles en el frontend y no deben contener secretos.

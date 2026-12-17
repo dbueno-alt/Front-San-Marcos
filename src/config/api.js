@@ -9,10 +9,25 @@ export const API = {
   actividades: env.VITE_ACTIVIDADES_API_URL || "http://localhost:8082/api",
 };
 
-// Ubicación de la clínica para el mapa. Confirmar la dirección y coordenadas reales.
+const direccionClinica = String(env.VITE_CLINICA_DIRECCION ?? "").trim();
+const latitudTexto = String(env.VITE_CLINICA_LAT ?? "").trim();
+const longitudTexto = String(env.VITE_CLINICA_LNG ?? "").trim();
+const latitud = Number(latitudTexto);
+const longitud = Number(longitudTexto);
+const coordenadasValidas =
+  latitudTexto !== "" &&
+  longitudTexto !== "" &&
+  Number.isFinite(latitud) &&
+  Number.isFinite(longitud) &&
+  latitud >= -90 &&
+  latitud <= 90 &&
+  longitud >= -180 &&
+  longitud <= 180;
+
 export const CLINICA = {
   nombre: "Veterinaria San Marcos",
-  direccion: env.VITE_CLINICA_DIRECCION || "Rancagua, Región de O'Higgins",
-  lat: Number(env.VITE_CLINICA_LAT || -34.1703),
-  lng: Number(env.VITE_CLINICA_LNG || -70.7406),
+  direccion: direccionClinica,
+  lat: coordenadasValidas ? latitud : null,
+  lng: coordenadasValidas ? longitud : null,
+  ubicacionConfirmada: direccionClinica !== "" && coordenadasValidas,
 };
