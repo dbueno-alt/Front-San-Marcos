@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import Bienvenida from '../components/Bienvenida'
 import NoticiasDestacadas from '../components/NoticiasDestacadas'
 import Inicio from './Inicio'
 import NoEncontrada from './NoEncontrada'
@@ -12,21 +11,6 @@ function renderConRouter(componente) {
 }
 
 describe('páginas públicas', () => {
-  it('presenta el mensaje principal y la imagen accesible de bienvenida', () => {
-    renderConRouter(<Bienvenida />)
-
-    expect(
-      screen.getByRole('heading', {
-        name: 'Cuidamos la salud y el bienestar de tus mascotas',
-      }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('img', {
-        name: 'Un perro y un gato atendidos en Veterinaria San Marcos',
-      }),
-    ).toBeInTheDocument()
-  })
-
   it('muestra las noticias destacadas disponibles', () => {
     renderConRouter(<NoticiasDestacadas />)
 

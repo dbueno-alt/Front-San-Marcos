@@ -35,12 +35,15 @@ function Contacto() {
   }
 
   return (
-    <main className="container py-4">
-      <h1>Contacto</h1>
-      <p>Completa el formulario para realizar una consulta de prueba.</p>
-      <p>Utiliza solo datos ficticios. Esta demostración no envía ni almacena mensajes.</p>
+    <main className="container contact-page py-5">
+      <header className="catalog-page__heading">
+        <p className="eyebrow">Estamos para orientarte</p>
+        <h1>Contacto</h1>
+        <p>Completa el formulario para dejar una consulta de demostración.</p>
+        <p className="small mb-0">Utiliza solo datos ficticios. Este formulario no envía ni almacena mensajes.</p>
+      </header>
 
-      <form onSubmit={enviar} noValidate>
+      <form className="contact-page__form" onSubmit={enviar} noValidate>
         <fieldset className="mb-3">
           <legend>Datos de contacto</legend>
 

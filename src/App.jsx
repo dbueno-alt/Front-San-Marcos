@@ -14,8 +14,11 @@ import PiePagina from "./components/PiePagina";
 const Inicio = lazy(() => import("./pages/Inicio"));
 const Catalogo = lazy(() => import("./pages/Catalogo"));
 const Citas = lazy(() => import("./pages/Citas"));
+const Contacto = lazy(() => import("./pages/Contacto"));
+const DetalleNoticia = lazy(() => import("./pages/DetalleNoticia"));
 const Multimedia = lazy(() => import("./pages/Multimedia"));
 const NoEncontrada = lazy(() => import("./pages/NoEncontrada"));
+const Noticias = lazy(() => import("./pages/Noticias"));
 const Nosotros = lazy(() => import("./pages/Nosotros"));
 const Ubicacion = lazy(() => import("./pages/Ubicacion"));
 const CitasAdmin = lazy(() => import("./pages/admin/CitasAdmin"));
@@ -51,7 +54,10 @@ export default function App() {
           {/* Rutas Públicas */}
           <Route path="/" element={<Inicio />} />
           <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/noticias" element={<Noticias />} />
+          <Route path="/noticias/:id" element={<DetalleNoticia />} />
           <Route path="/multimedia" element={<Multimedia />} />
+          <Route path="/contacto" element={<Contacto />} />
 
           {/* La información pública de servicios está disponible sin iniciar sesión. */}
           <Route path="/catalogo" element={<Catalogo />} />

@@ -1,20 +1,18 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { productosIniciales } from "../data/catalogo";
 import Catalogo from "./Catalogo";
 
 describe("Catalogo", () => {
-  it("5. filtra los productos por categoría y por nombre", async () => {
+  it("filtra los servicios por categoría", async () => {
     const usuario = userEvent.setup();
-    render(<MemoryRouter><Catalogo productos={productosIniciales} /></MemoryRouter>);
-    expect(screen.getByText("22 producto(s) encontrado(s)")).toBeInTheDocument();
+    render(<MemoryRouter><Catalogo /></MemoryRouter>);
 
-    await usuario.selectOptions(screen.getByLabelText("Categoría"), "Vacunas");
-    expect(screen.getByText("3 producto(s) encontrado(s)")).toBeInTheDocument();
+    expect(screen.getByText("Consulta general")).toBeInTheDocument();
 
-    await usuario.type(screen.getByLabelText("Buscar por nombre"), "rabies");
-    expect(screen.getByText("1 producto(s) encontrado(s)")).toBeInTheDocument();
-    expect(screen.getByText("Nobivac Rabies")).toBeInTheDocument();
+    await usuario.selectOptions(screen.getByLabelText("Filtrar por categoría"), "Vacunación");
+
+    expect(screen.getByText("Vacuna antirrábica canina")).toBeInTheDocument();
+    expect(screen.queryByText("Consulta general")).not.toBeInTheDocument();
   });
 });

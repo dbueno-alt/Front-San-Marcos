@@ -9,7 +9,7 @@ function DetalleNoticia() {
 
   if (!noticia) {
     return (
-      <main className="container py-4">
+      <main className="container news-detail-page py-5">
         <h1>Noticia no encontrada</h1>
         <Link to="/noticias">Volver a noticias</Link>
       </main>
@@ -17,15 +17,15 @@ function DetalleNoticia() {
   }
 
   return (
-    <main className="container py-4">
-      <article>
+    <main className="container news-detail-page py-5">
+      <article className="news-detail-page__article">
         <header>
           <h1>{noticia.titulo}</h1>
           <p>
             Publicado el <time dateTime={noticia.fechaIso}>{noticia.fecha}</time>
           </p>
         </header>
-        <figure>
+        <figure className="news-detail-page__figure">
           <img
             className="img-fluid rounded"
             src={noticia.imagen}

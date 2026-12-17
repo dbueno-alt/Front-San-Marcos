@@ -16,7 +16,9 @@ function PiePagina() {
         <nav className="site-footer__links" aria-label="Enlaces del pie de página">
           <Link to="/nosotros">Conócenos</Link>
           <Link to="/catalogo">Servicios</Link>
+          <Link to="/noticias">Noticias</Link>
           <Link to="/multimedia">Multimedia</Link>
+          <Link to="/contacto">Contacto</Link>
         </nav>
         <p className="site-footer__copyright mb-0">
           © {new Date().getFullYear()} Veterinaria San Marcos
