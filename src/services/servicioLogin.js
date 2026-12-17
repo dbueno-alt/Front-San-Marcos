@@ -1,3 +1,5 @@
+import { ROLES } from "../config/roles";
+
 const CLAVE_SESION_ACTUAL = "usuario_actual";
 const AUTH_API_URL = import.meta.env.VITE_AUTH_API_URL || "http://localhost:8081/api";
 export const EVENTO_SESION_EXPIRADA = "sesion:expirada";
@@ -213,8 +215,27 @@ export const servicioLogin = {
   },
 
   obtenerUsuarioActual() {
-    const usuario = sessionStorage.getItem(CLAVE_SESION_ACTUAL);
-    return usuario ? JSON.parse(usuario) : null;
+    const sesionGuardada = sessionStorage.getItem(CLAVE_SESION_ACTUAL);
+    if (!sesionGuardada) return null;
+
+    try {
+      const sesion = JSON.parse(sesionGuardada);
+      const esSesionValida = sesion
+        && typeof sesion === "object"
+        && !Array.isArray(sesion)
+        && typeof sesion.token === "string"
+        && sesion.token.trim() !== ""
+        && typeof sesion.refreshToken === "string"
+        && sesion.refreshToken.trim() !== ""
+        && Object.values(ROLES).includes(sesion.rol);
+
+      if (esSesionValida) return sesion;
+    } catch {
+      // Una sesión incompleta o ilegible no debe impedir que se monte la aplicación.
+    }
+
+    sessionStorage.removeItem(CLAVE_SESION_ACTUAL);
+    return null;
   },
 
   obtenerToken() {

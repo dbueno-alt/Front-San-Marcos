@@ -63,6 +63,22 @@ describe("sesión y permisos del frontend", () => {
     expect(screen.getByText("cliente@ejemplo.cl")).toBeInTheDocument();
   });
 
+  it("limpia la sesión cuando el contenido guardado no es JSON válido", () => {
+    sessionStorage.setItem("usuario_actual", "sesión dañada");
+
+    expect(servicioLogin.obtenerUsuarioActual()).toBeNull();
+    expect(sessionStorage.getItem("usuario_actual")).toBeNull();
+  });
+
+  it("no restaura una sesión sin refresh token o con un rol desconocido", () => {
+    sessionStorage.setItem("usuario_actual", JSON.stringify({ ...usuarioUser, refreshToken: "" }));
+    expect(servicioLogin.obtenerUsuarioActual()).toBeNull();
+
+    sessionStorage.setItem("usuario_actual", JSON.stringify({ ...usuarioUser, rol: "SUPERADMIN" }));
+    expect(servicioLogin.obtenerUsuarioActual()).toBeNull();
+    expect(sessionStorage.getItem("usuario_actual")).toBeNull();
+  });
+
   it("envía a login cuando una ruta protegida no tiene sesión", () => {
     render(
       <MemoryRouter initialEntries={["/admin"]}>
