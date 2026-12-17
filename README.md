@@ -5,7 +5,7 @@ Interfaz React para consultar los servicios de la veterinaria, crear una cuenta 
 ## Requisitos
 
 - Node.js y npm.
-- Los servicios Auth y Back disponibles para las funciones de inicio de sesión y citas.
+- Docker Desktop con Docker Compose para levantar Auth y Back.
 
 ## Configuración local
 
@@ -16,16 +16,37 @@ Las URL de desarrollo están en `.env.development` y pueden ajustarse para el en
 
 Los valores que empiezan con `VITE_` son visibles en el navegador. No guardar secretos en estos valores.
 
-## Ejecución
+## Levantar el sistema completo en Windows
 
-Desde esta carpeta:
+Los repositorios Auth y Back tienen cada uno su propio Docker Compose y su propia base MySQL. Mantén abiertos tres terminales.
 
-```text
-npm install
+1. En la carpeta `Auth-San-Marcos-`, copia `.env.example` a `.env`, completa las contraseñas de la base y pega un secreto aleatorio Base64 en `JWT_SECRET`.
+2. En esa misma terminal, inicia Auth:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+3. En la carpeta `Back-San-Marcos`, copia `.env.example` a `.env`, completa sus contraseñas y configura en `JWT_SECRET` exactamente el mismo secreto que usa Auth. Inicia Back:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+4. En esta carpeta (`Front-San-Marcos`), instala dependencias e inicia la interfaz:
+
+```powershell
+npm ci
 npm run dev
 ```
 
-Para generar la versión de producción:
+La interfaz estará en `http://localhost:5173`, Auth en `http://localhost:8081` y Back en `http://localhost:8082`. `.env.development` ya apunta a esas direcciones. Auth y Back esperan a que su propia base MySQL esté saludable antes de iniciar; guardan sus datos en volúmenes distintos.
+
+Para detener los contenedores, ejecuta `docker compose down` desde cada carpeta de servicio. Esto conserva las bases de datos.
+
+Para generar la versión de producción del frontend:
 
 ```text
 npm run build
