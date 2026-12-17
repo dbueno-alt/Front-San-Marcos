@@ -7,13 +7,13 @@ vi.mock('./pages/Contacto', () => ({
 }))
 
 describe('rutas de App', () => {
-  it('muestra la página correspondiente a la ruta de contacto', () => {
+  it('muestra la página correspondiente a la ruta de contacto', async () => {
     render(
       <MemoryRouter initialEntries={['/contacto']}>
         <App />
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { name: 'Vista de contacto simulada' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Vista de contacto simulada' })).toBeInTheDocument()
   })
 })

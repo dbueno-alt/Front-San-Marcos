@@ -47,7 +47,7 @@ describe('páginas públicas', () => {
   it('presenta las noticias y sus tarjetas en la página de noticias', () => {
     renderConRouter(<Noticias />)
 
-    expect(screen.getByRole('heading', { name: 'Noticias', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Noticias y consejos', level: 1 })).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(3)
   })
 
