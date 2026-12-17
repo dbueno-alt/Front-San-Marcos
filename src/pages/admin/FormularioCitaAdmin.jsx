@@ -63,9 +63,10 @@ export default function FormularioCitaAdmin({ cita, onGuardar, onCerrar }) {
               rows={4}
               value={datos.observaciones}
               onChange={cambiar("observaciones")}
-              maxLength={2000}
+              maxLength={999}
               placeholder="Diagnóstico, tratamiento, indicaciones..."
             />
+            <Form.Text muted>Máximo 999 caracteres.</Form.Text>
           </Form.Group>
         </Modal.Body>
         <Modal.Footer>
