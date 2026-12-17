@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 // Contexto y Seguridad
 import { ProveedorSesion } from "./context/ContextoSesion";
 import { RutaProtegida } from "./components/RutaProtegida";
+import { RUTAS_POR_ROL } from "./config/roles";
 
 // Componentes Generales
 import Cabecera from "./components/Cabecera";
@@ -68,22 +69,22 @@ export default function App() {
           <Route path="/sin-acceso" element={<SinAcceso />} />
 
           {/* Rutas Protegidas: Dueño de mascota (USER) */}
-          <Route element={<RutaProtegida rolesPermitidos={["USER"]} />}>
+          <Route element={<RutaProtegida rolesPermitidos={RUTAS_POR_ROL.citas} />}>
             <Route path="/citas" element={<Citas />} />
           </Route>
 
           {/* Rutas Protegidas: Médico Veterinario (Atenciones, indicaciones y recetas) */}
-          <Route element={<RutaProtegida rolesPermitidos={["VETERINARIO", "ADMIN"]} />}>
+          <Route element={<RutaProtegida rolesPermitidos={RUTAS_POR_ROL.atencionesVeterinarias} />}>
             <Route path="/veterinario/atenciones" element={<VeterinarioAtenciones />} />
           </Route>
 
           {/* Rutas Protegidas: Recepcionista y Administrador (Gestión operativa de citas) */}
-          <Route element={<RutaProtegida rolesPermitidos={["ADMIN", "RECEPCIONISTA"]} />}>
+          <Route element={<RutaProtegida rolesPermitidos={RUTAS_POR_ROL.administracionCitas} />}>
             <Route path="/admin/citas" element={<CitasAdmin />} />
           </Route>
 
           {/* Rutas Protegidas: Exclusivo Administrador (Gestión de usuarios y roles) */}
-          <Route element={<RutaProtegida rolesPermitidos={["ADMIN"]} />}>
+          <Route element={<RutaProtegida rolesPermitidos={RUTAS_POR_ROL.administracionUsuarios} />}>
             <Route path="/admin" element={<Navigate to="/admin/usuarios" replace />} />
             <Route path="/admin/usuarios" element={<PanelAdministrador />} />
           </Route>

@@ -2,6 +2,12 @@ import { useState } from "react";
 import { Alert, Container, Nav, Navbar, Button } from "react-bootstrap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useSesion } from "../context/ContextoSesion";
+import {
+  puedeAdministrarUsuarios,
+  puedeAtenderClinicamente,
+  puedeGestionarCitas,
+  RUTAS_POR_ROL,
+} from "../config/roles";
 
 function Navegacion() {
   const { usuario, salir } = useSesion();
@@ -57,22 +63,22 @@ function Navegacion() {
                 <Nav.Link as={NavLink} to="/ubicacion">
                   Cómo llegar
                 </Nav.Link>
-                {usuario.rol === "USER" && (
+                {RUTAS_POR_ROL.citas.includes(usuario.rol) && (
                   <Nav.Link as={NavLink} to="/citas">
                     Mis citas
                   </Nav.Link>
                 )}
-                {(usuario.rol === "VETERINARIO" || usuario.rol === "ADMIN") && (
+                {puedeAtenderClinicamente(usuario) && (
                   <Nav.Link as={NavLink} to="/veterinario/atenciones">
                     Atenciones veterinarias
                   </Nav.Link>
                 )}
-                {(usuario.rol === "ADMIN" || usuario.rol === "RECEPCIONISTA") && (
+                {puedeGestionarCitas(usuario) && (
                   <Nav.Link as={NavLink} to="/admin/citas">
                     Administrar citas
                   </Nav.Link>
                 )}
-                {usuario.rol === "ADMIN" && (
+                {puedeAdministrarUsuarios(usuario) && (
                   <Nav.Link as={NavLink} to="/admin/usuarios">
                     Usuarios y Roles
                   </Nav.Link>

@@ -16,6 +16,15 @@ export const ROLES_ATENCION_CLINICA = [ROLES.VETERINARIO, ROLES.ADMIN];
 // Quiénes pueden administrar usuarios y asignar roles en el sistema (/admin/usuarios).
 export const ROLES_ADMIN_USUARIOS = [ROLES.ADMIN];
 
+// Estas políticas se comparten entre las rutas y el menú para evitar que la
+// interfaz muestre una opción que luego la ruta rechace.
+export const RUTAS_POR_ROL = {
+  citas: [ROLES.USER],
+  atencionesVeterinarias: ROLES_ATENCION_CLINICA,
+  administracionCitas: ROLES_GESTION_CITAS,
+  administracionUsuarios: ROLES_ADMIN_USUARIOS,
+};
+
 export const puedeGestionarCitas = (usuario) =>
   Boolean(usuario) && ROLES_GESTION_CITAS.includes(usuario.rol);
 
