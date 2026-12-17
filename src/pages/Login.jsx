@@ -61,6 +61,8 @@ export const Login = () => {
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)}
                     disabled={cargando}
+                    autoComplete="username"
+                    required
                   />
                 </Form.Group>
 
@@ -72,6 +74,8 @@ export const Login = () => {
                     value={clave}
                     onChange={(e) => setClave(e.target.value)}
                     disabled={cargando}
+                    autoComplete="current-password"
+                    required
                   />
                 </Form.Group>
 
