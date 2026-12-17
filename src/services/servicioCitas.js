@@ -6,6 +6,22 @@ const RUTA_CITAS = `${ACTIVIDADES_API_URL}/v1/citas`;
 const RUTA_ADMIN_CITAS = `${ACTIVIDADES_API_URL}/v1/admin/citas`;
 const RUTA_VETERINARIO_CITAS = `${ACTIVIDADES_API_URL}/v1/veterinario/citas`;
 
+async function mensajeError(respuesta) {
+  const cuerpo = await respuesta.json().catch(() => ({}));
+  if (typeof cuerpo.error === "string") return cuerpo.error;
+  if (typeof cuerpo.mensaje === "string") return cuerpo.mensaje;
+
+  const mensajesPorEstado = {
+    400: "Revisa los datos ingresados e inténtalo nuevamente.",
+    401: "Tu sesión venció. Inicia sesión nuevamente para continuar.",
+    403: "Tu cuenta no tiene permiso para realizar esta acción.",
+    404: "No se encontró la cita solicitada.",
+  };
+
+  return mensajesPorEstado[respuesta.status]
+    || "No se pudo completar la solicitud de citas. Inténtalo nuevamente.";
+}
+
 async function solicitar(ruta, opciones = {}, rutaBase = RUTA_CITAS) {
   let respuesta;
   try {
@@ -15,7 +31,7 @@ async function solicitar(ruta, opciones = {}, rutaBase = RUTA_CITAS) {
   }
 
   if (!respuesta.ok) {
-    throw new Error(`Solicitud rechazada: ${respuesta.status}`);
+    throw new Error(await mensajeError(respuesta));
   }
 
   return respuesta.status === 204 ? null : respuesta.json();
