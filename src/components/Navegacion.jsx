@@ -1,18 +1,25 @@
-import { Container, Nav, Navbar, Button } from "react-bootstrap";
+import { useState } from "react";
+import { Alert, Container, Nav, Navbar, Button } from "react-bootstrap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useSesion } from "../context/ContextoSesion";
 
 function Navegacion() {
   const { usuario, salir } = useSesion();
   const navigate = useNavigate();
+  const [avisoCierre, setAvisoCierre] = useState("");
 
-  const handleSalir = () => {
-    salir();
+  const handleSalir = async () => {
+    setAvisoCierre("");
+    const revocacion = salir();
     navigate("/login");
+    if (!(await revocacion)) {
+      setAvisoCierre("La sesión se cerró en este navegador, pero Auth no confirmó la revocación del refresh token.");
+    }
   };
 
   return (
-    <Navbar expand="lg" data-bs-theme="light" className="site-nav">
+    <>
+      <Navbar expand="lg" data-bs-theme="light" className="site-nav">
       <Container>
         <Navbar.Toggle aria-controls="menu-principal" aria-label="Abrir menú principal" />
 
@@ -83,7 +90,13 @@ function Navegacion() {
           </Nav>
         </Navbar.Collapse>
       </Container>
-    </Navbar>
+      </Navbar>
+      {avisoCierre && (
+        <Container className="mt-2">
+          <Alert variant="warning" role="alert">{avisoCierre}</Alert>
+        </Container>
+      )}
+    </>
   );
 }
 

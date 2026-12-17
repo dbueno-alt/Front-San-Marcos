@@ -83,6 +83,22 @@ describe("sesión y permisos del frontend", () => {
     expect(sessionStorage.getItem("usuario_actual")).toBeNull();
   });
 
+  it("solicita a Auth revocar el refresh token cuando el usuario cierra sesión", async () => {
+    sessionStorage.setItem("usuario_actual", JSON.stringify(usuarioUser));
+    fetch.mockResolvedValue({ ok: true, status: 204 });
+
+    await expect(servicioLogin.cerrarSesion()).resolves.toBe(true);
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining("/auth/cerrar-sesion"),
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ refreshToken: "refresh-de-prueba" }),
+      }),
+    );
+    expect(sessionStorage.getItem("usuario_actual")).toBeNull();
+  });
+
   it("renueva la sesión ante un 401 y reintenta la solicitud con el token nuevo", async () => {
     const sesionRenovada = {
       ...usuarioUser,

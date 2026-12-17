@@ -25,8 +25,8 @@ export const ProveedorSesion = ({ children }) => {
   };
 
   const salir = () => {
-    servicioLogin.cerrarSesion();
     setUsuario(null);
+    return servicioLogin.cerrarSesion();
   };
 
   return (

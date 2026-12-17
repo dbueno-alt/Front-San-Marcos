@@ -19,7 +19,7 @@ const expirarSesion = (refreshToken) => {
   const sesionActual = servicioLogin.obtenerUsuarioActual();
   if (!sesionActual || sesionActual.refreshToken !== refreshToken) return;
 
-  servicioLogin.cerrarSesion();
+  sessionStorage.removeItem(CLAVE_SESION_ACTUAL);
   window.dispatchEvent(new Event(EVENTO_SESION_EXPIRADA));
 };
 
@@ -243,7 +243,20 @@ export const servicioLogin = {
     return usuario ? usuario.token : null;
   },
 
-  cerrarSesion() {
+  async cerrarSesion() {
+    const sesion = this.obtenerUsuarioActual();
     sessionStorage.removeItem(CLAVE_SESION_ACTUAL);
+    if (!sesion?.refreshToken) return true;
+
+    try {
+      const respuesta = await fetch(`${AUTH_API_URL}/auth/cerrar-sesion`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refreshToken: sesion.refreshToken }),
+      });
+      return respuesta.ok;
+    } catch {
+      return false;
+    }
   }
 };
