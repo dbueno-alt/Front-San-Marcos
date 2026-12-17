@@ -16,6 +16,7 @@ export const Registro = () => {
   const [region, setRegion] = useState("");
   const [comuna, setComuna] = useState("");
   const [error, setError] = useState("");
+  const [enviando, setEnviando] = useState(false);
 
   const { registrar } = useSesion();
   const navigate = useNavigate();
@@ -43,11 +44,14 @@ export const Registro = () => {
       return;
     }
 
+    setEnviando(true);
     try {
       await registrar(nombre, correo, clave, region, comuna);
       navigate("/citas");
     } catch (err) {
       setError(err.message);
+    } finally {
+      setEnviando(false);
     }
   };
 
@@ -126,8 +130,8 @@ export const Registro = () => {
                   </Col>
                 </Row>
 
-                <Button variant="success" type="submit" className="w-100 py-2">
-                  Registrarse
+                <Button variant="success" type="submit" className="w-100 py-2" disabled={enviando}>
+                  {enviando ? "Registrando cuenta..." : "Registrarse"}
                 </Button>
               </Form>
             </Card.Body>
