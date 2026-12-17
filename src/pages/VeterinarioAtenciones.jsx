@@ -19,6 +19,7 @@ export const VeterinarioAtenciones = () => {
   const [guardando, setGuardando] = useState(false);
 
   const cargarCitas = async () => {
+    setCargando(true);
     setError("");
     try {
       const data = await listarCitasVeterinario();
@@ -69,14 +70,25 @@ export const VeterinarioAtenciones = () => {
     <Container className="my-4">
       <Card className="shadow-sm">
         <Card.Header className="bg-primary text-white p-3">
-          <h4 className="m-0">Box Médico Veterinario — Atenciones, Indicaciones y Recetas</h4>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <h4 className="m-0">Box Médico Veterinario — Atenciones, Indicaciones y Recetas</h4>
+            <Button
+              type="button"
+              variant="light"
+              size="sm"
+              onClick={cargarCitas}
+              disabled={cargando || guardando}
+            >
+              {cargando ? "Actualizando agenda..." : "Actualizar agenda"}
+            </Button>
+          </div>
         </Card.Header>
         <Card.Body className="p-4">
           {error && <Alert variant="danger">{error}</Alert>}
           {mensaje && <Alert variant="success">{mensaje}</Alert>}
 
           {cargando ? (
-            <p>Cargando agenda clínica...</p>
+            <p role="status">Cargando agenda clínica...</p>
           ) : citas.length === 0 ? (
             <Alert variant="info">No hay pacientes agendados por el momento.</Alert>
           ) : (

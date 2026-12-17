@@ -40,6 +40,7 @@ export default function CitasAdmin() {
   ).length;
 
   const cargarCitas = useCallback(async () => {
+    setCargando(true);
     setError("");
     try {
       setCitas(await listarTodasLasCitasAdmin());
@@ -85,6 +86,16 @@ export default function CitasAdmin() {
     <main className="container py-4">
       <h1>Citas de clientes</h1>
       <p>Citas agrupadas por el cliente que las registró.</p>
+
+      <Button
+        type="button"
+        variant="outline-primary"
+        className="mb-3"
+        onClick={cargarCitas}
+        disabled={cargando || guardandoId !== null}
+      >
+        {cargando ? "Actualizando citas..." : "Actualizar citas"}
+      </Button>
 
       {error && <Alert variant="danger" role="alert">{error}</Alert>}
       {mensaje && <Alert variant="success" role="status">{mensaje}</Alert>}
