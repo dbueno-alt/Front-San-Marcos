@@ -84,8 +84,8 @@ export const VeterinarioAtenciones = () => {
           </div>
         </Card.Header>
         <Card.Body className="p-4">
-          {error && <Alert variant="danger">{error}</Alert>}
-          {mensaje && <Alert variant="success">{mensaje}</Alert>}
+          {error && <Alert variant="danger" role="alert">{error}</Alert>}
+          {mensaje && <Alert variant="success" role="status">{mensaje}</Alert>}
 
           {cargando ? (
             <p role="status">Cargando agenda clínica...</p>
@@ -157,7 +157,7 @@ export const VeterinarioAtenciones = () => {
               <strong>Motivo reportado:</strong> {citaSeleccionada?.motivo}
             </p>
 
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="atencion-diagnostico">
               <Form.Label>Diagnóstico Clínico *</Form.Label>
               <Form.Control
                 as="textarea"
@@ -169,7 +169,7 @@ export const VeterinarioAtenciones = () => {
               />
             </Form.Group>
 
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="atencion-indicaciones">
               <Form.Label>Indicaciones y Cuidados al Tutor *</Form.Label>
               <Form.Control
                 as="textarea"
@@ -181,7 +181,7 @@ export const VeterinarioAtenciones = () => {
               />
             </Form.Group>
 
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="atencion-receta">
               <Form.Label>Receta Médica (Fármacos, dosis y frecuencia)</Form.Label>
               <Form.Control
                 as="textarea"

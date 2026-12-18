@@ -2,6 +2,8 @@
 
 Interfaz React para consultar los servicios de la veterinaria, crear una cuenta e iniciar sesión, y gestionar citas e historial.
 
+La [guía de estudio de la rúbrica frontend](docs/rubrica-frontend.md) relaciona cada indicador con los archivos y la evidencia que debes presentar.
+
 ## Requisitos
 
 - Node.js y npm.
@@ -15,6 +17,19 @@ Las URL de desarrollo están en `.env.development` y pueden ajustarse para el en
 - `VITE_ACTIVIDADES_API_URL`: URL base del API de citas.
 
 Los valores que empiezan con `VITE_` son visibles en el navegador. No guardar secretos en estos valores.
+
+## Verificar el frontend
+
+Desde esta carpeta, ejecuta las comprobaciones antes de subir cambios:
+
+```powershell
+npm ci
+npm run test:run
+npm run lint
+npm run build
+```
+
+La acción de GitHub **Verificación del frontend** ejecuta pruebas, lint y compilación en cada push o pull request.
 
 ## Levantar el sistema completo en Windows
 

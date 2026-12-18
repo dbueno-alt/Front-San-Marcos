@@ -50,7 +50,7 @@ export const Login = () => {
             <Card.Body className="p-4">
               <h3 className="text-center mb-4">Iniciar Sesión</h3>
 
-              {error && <Alert variant="danger">{error}</Alert>}
+              {error && <Alert variant="danger" role="alert">{error}</Alert>}
 
               <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="correo">

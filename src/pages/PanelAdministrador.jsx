@@ -133,8 +133,8 @@ export const PanelAdministrador = () => {
           </Button>
         </Card.Header>
         <Card.Body className="p-4">
-          {error && <Alert variant="danger">{error}</Alert>}
-          {mensaje && <Alert variant="success">{mensaje}</Alert>}
+          {error && <Alert variant="danger" role="alert">{error}</Alert>}
+          {mensaje && <Alert variant="success" role="status">{mensaje}</Alert>}
 
           {cargando ? (
             <p>Cargando usuarios...</p>
@@ -200,20 +200,21 @@ export const PanelAdministrador = () => {
           </Modal.Header>
           <Modal.Body>
             {errorFormulario && <Alert variant="danger" role="alert">{errorFormulario}</Alert>}
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="usuario-nombre">
               <Form.Label>Nombre completo</Form.Label>
-              <Form.Control type="text" required value={nombre} onChange={(e) => setNombre(e.target.value)} />
+              <Form.Control type="text" autoComplete="name" required value={nombre} onChange={(e) => setNombre(e.target.value)} />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="usuario-correo">
               <Form.Label>Correo electrónico</Form.Label>
-              <Form.Control type="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} />
+              <Form.Control type="email" autoComplete="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="usuario-password">
               <Form.Label>
                 {usuarioEditando ? "Nueva contraseña (dejar en blanco para no cambiar)" : "Contraseña"}
               </Form.Label>
               <Form.Control
                 type="password"
+                autoComplete="new-password"
                 required={!usuarioEditando}
                 minLength={6}
                 value={password}
@@ -222,7 +223,7 @@ export const PanelAdministrador = () => {
             </Form.Group>
             <Row className="mb-3">
               <Col md={6}>
-                <Form.Group>
+                <Form.Group controlId="usuario-region">
                   <Form.Label>Región</Form.Label>
                   <Form.Select
                     required
@@ -240,7 +241,7 @@ export const PanelAdministrador = () => {
                 </Form.Group>
               </Col>
               <Col md={6}>
-                <Form.Group>
+                <Form.Group controlId="usuario-comuna">
                   <Form.Label>Comuna</Form.Label>
                   <Form.Select required value={comuna} onChange={(e) => setComuna(e.target.value)}>
                     <option value="">Selecciona Comuna</option>
@@ -251,7 +252,7 @@ export const PanelAdministrador = () => {
                 </Form.Group>
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="usuario-rol">
               <Form.Label>Rol del sistema</Form.Label>
               <Form.Select value={rol} onChange={(e) => setRol(e.target.value)}>
                 <option value="ADMIN">ADMIN (Administrador)</option>
