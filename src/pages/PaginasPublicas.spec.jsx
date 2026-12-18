@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import NoticiasDestacadas from '../components/NoticiasDestacadas'
 import Inicio from './Inicio'
+import Multimedia from './Multimedia'
 import NoEncontrada from './NoEncontrada'
 import Noticias from './Noticias'
 import Nosotros from './Nosotros'
@@ -59,5 +60,14 @@ describe('páginas públicas', () => {
     expect(
       within(main).getByText('La dirección solicitada no corresponde a una vista disponible.'),
     ).toBeInTheDocument()
+  })
+
+  it('muestra la galería y el video informativo embebido en multimedia', () => {
+    renderConRouter(<Multimedia />)
+
+    expect(screen.getByRole('heading', { name: 'Multimedia', level: 1 })).toBeInTheDocument()
+    const video = screen.getByLabelText('Video informativo de Veterinaria San Marcos')
+    expect(video).toHaveAttribute('controls')
+    expect(video.querySelector('source')).toHaveAttribute('src', '/media/cuidados-veterinarios.mp4')
   })
 })

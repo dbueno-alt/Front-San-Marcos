@@ -36,7 +36,7 @@ export default function Multimedia() {
           </p>
         </header>
 
-        <section aria-label="Galería de atención veterinaria">
+        <section aria-label="Galería de atención veterinaria" className="mb-5">
           <Row className="g-4">
             {galeria.map((elemento) => (
               <Col key={elemento.titulo} xs={12} md={6} lg={4}>
@@ -55,6 +55,41 @@ export default function Multimedia() {
               </Col>
             ))}
           </Row>
+        </section>
+
+        <section aria-labelledby="titulo-video-informativo">
+          <Card className="shadow-sm">
+            <Card.Body className="p-4">
+              <h2 id="titulo-video-informativo" className="h4 mb-2">
+                Video informativo: cuidado preventivo de mascotas
+              </h2>
+              <p className="text-muted mb-3">
+                Resumen audiovisual sobre controles periódicos, vacunación y atención clínica en Veterinaria San Marcos.
+              </p>
+              <div className="ratio ratio-16x9 mb-3">
+                <video
+                  controls
+                  preload="metadata"
+                  poster={mascotas}
+                  aria-label="Video informativo de Veterinaria San Marcos"
+                >
+                  <source src="/media/cuidados-veterinarios.mp4" type="video/mp4" />
+                  <track
+                    src="/media/cuidados-veterinarios-es.vtt"
+                    kind="captions"
+                    srcLang="es"
+                    label="Español"
+                    default
+                  />
+                  Tu navegador no puede reproducir el video integrado.{" "}
+                  <a href="/media/cuidados-veterinarios.mp4">Descargar video informativo</a>.
+                </video>
+              </div>
+              <p className="small text-muted mb-0">
+                Alternativa textual: la clínica ofrece atención preventiva, vacunación y consultas programadas para perros, gatos, conejos y aves.
+              </p>
+            </Card.Body>
+          </Card>
         </section>
       </Container>
     </main>
