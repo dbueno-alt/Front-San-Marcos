@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Alert, Button, Card, Container } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import { servicios as serviciosLocales } from "../data/catalogo";
+import { IMAGENES_SERVICIO } from "../data/imagenesServicios";
 import { useCarrito } from "../context/ContextoCarrito";
 import { listarServiciosCatalogo } from "../services/servicioCatalogo";
 import { formatearPrecio } from "../utils/precio";
@@ -24,10 +25,10 @@ function DetalleServicio() {
   useEffect(() => {
     let activo = true;
     const local = serviciosLocales.find((item) => item.codigo === codigo);
-    if (local && activo) setServicio({ ...local, imagen: IMAGENES[local.categoria] || "/img/mascotas.jpg" });
+    if (local && activo) setServicio({ ...local, imagen: IMAGENES_SERVICIO[local.codigo] || IMAGENES[local.categoria] || "/img/mascotas.jpg" });
     listarServiciosCatalogo().then((datos) => {
       const remoto = datos.find((item) => item.codigo === codigo);
-      if (activo && remoto) setServicio({ ...remoto, imagen: remoto.imagen || IMAGENES[remoto.categoria] || "/img/mascotas.jpg" });
+      if (activo && remoto) setServicio({ ...remoto, imagen: remoto.imagen || IMAGENES_SERVICIO[remoto.codigo] || IMAGENES[remoto.categoria] || "/img/mascotas.jpg" });
     }).catch(() => {});
     return () => { activo = false; };
   }, [codigo]);

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Alert, Button, Card, Form } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { servicios as serviciosLocales } from "../data/catalogo";
+import { IMAGENES_SERVICIO } from "../data/imagenesServicios";
 import { useCarrito } from "../context/ContextoCarrito";
 import { listarServiciosCatalogo } from "../services/servicioCatalogo";
 import { formatearPrecio } from "../utils/precio";
@@ -18,7 +19,7 @@ const IMAGENES_CATEGORIA = {
 const catalogoLocal = serviciosLocales.map((servicio) => ({
   ...servicio,
   descripcion: servicio.observaciones || `Atención veterinaria para ${servicio.especie.toLowerCase()}.`,
-  imagen: IMAGENES_CATEGORIA[servicio.categoria] || "/img/mascotas.jpg",
+  imagen: IMAGENES_SERVICIO[servicio.codigo] || IMAGENES_CATEGORIA[servicio.categoria] || "/img/mascotas.jpg",
 }));
 
 function Catalogo() {
@@ -36,7 +37,7 @@ function Catalogo() {
         if (!activo || !Array.isArray(datos) || datos.length === 0) return;
         setServicios(datos.map((servicio) => ({
           ...servicio,
-          imagen: servicio.imagen || IMAGENES_CATEGORIA[servicio.categoria] || "/img/mascotas.jpg",
+          imagen: servicio.imagen || IMAGENES_SERVICIO[servicio.codigo] || IMAGENES_CATEGORIA[servicio.categoria] || "/img/mascotas.jpg",
         })));
         setCatalogoRemoto(true);
       })
