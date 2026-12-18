@@ -7,6 +7,9 @@ export const API = {
   auth: env.VITE_AUTH_API_URL || "http://localhost:8081/api",
   // Microservicio de actividades / citas (usado por src/services/servicioCitas.js)
   actividades: env.VITE_ACTIVIDADES_API_URL || "http://localhost:8082/api",
+  servicios: env.VITE_SERVICIOS_API_URL || "http://localhost:8083/api",
+  carrito: env.VITE_CARRITO_API_URL || "http://localhost:8084/api",
+  productos: env.VITE_PRODUCTOS_API_URL || "http://localhost:8085/api",
 };
 
 const direccionClinica = String(env.VITE_CLINICA_DIRECCION ?? "").trim();

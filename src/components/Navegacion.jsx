@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, Container, Nav, Navbar, Button } from "react-bootstrap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useSesion } from "../context/ContextoSesion";
+import { useCarrito } from "../context/ContextoCarrito";
 import {
   puedeAdministrarUsuarios,
   puedeAtenderClinicamente,
@@ -11,6 +12,7 @@ import {
 
 function Navegacion() {
   const { usuario, salir } = useSesion();
+  const { cantidadTotal } = useCarrito();
   const navigate = useNavigate();
   const [avisoCierre, setAvisoCierre] = useState("");
 
@@ -33,6 +35,10 @@ function Navegacion() {
           <Nav className="me-auto site-nav__links" aria-label="Secciones principales">
             <Nav.Link as={NavLink} to="/" end>Inicio</Nav.Link>
             <Nav.Link as={NavLink} to="/catalogo">Servicios</Nav.Link>
+            <Nav.Link as={NavLink} to="/productos">Productos</Nav.Link>
+            <Nav.Link as={NavLink} to="/carrito" aria-label={`Carrito, ${cantidadTotal} servicios`}>
+              Carrito <span className="cart-count">{cantidadTotal}</span>
+            </Nav.Link>
             <Nav.Link as={NavLink} to="/nosotros">
               Nosotros
             </Nav.Link>

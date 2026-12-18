@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 // Contexto y Seguridad
 import { ProveedorSesion } from "./context/ContextoSesion";
+import { ProveedorCarrito } from "./context/ContextoCarrito";
 import { RutaProtegida } from "./components/RutaProtegida";
 import { RUTAS_POR_ROL } from "./config/roles";
 
@@ -14,6 +15,9 @@ import PiePagina from "./components/PiePagina";
 // Páginas principales y gestión de citas/usuarios
 const Inicio = lazy(() => import("./pages/Inicio"));
 const Catalogo = lazy(() => import("./pages/Catalogo"));
+const DetalleServicio = lazy(() => import("./pages/DetalleServicio"));
+const Carrito = lazy(() => import("./pages/Carrito"));
+const Productos = lazy(() => import("./pages/Productos"));
 const Citas = lazy(() => import("./pages/Citas"));
 const Contacto = lazy(() => import("./pages/Contacto"));
 const DetalleNoticia = lazy(() => import("./pages/DetalleNoticia"));
@@ -48,6 +52,7 @@ const SinAcceso = () => (
 export default function App() {
   return (
     <ProveedorSesion>
+      <ProveedorCarrito>
       <Cabecera />
       <Navegacion />
       <Suspense fallback={<main className="container route-loading" role="status">Cargando página…</main>}>
@@ -62,6 +67,9 @@ export default function App() {
 
           {/* La información pública de servicios está disponible sin iniciar sesión. */}
           <Route path="/catalogo" element={<Catalogo />} />
+          <Route path="/servicios/:codigo" element={<DetalleServicio />} />
+          <Route path="/productos" element={<Productos />} />
+          <Route path="/carrito" element={<Carrito />} />
 
           {/* Rutas de Autenticación */}
           <Route path="/login" element={<Login />} />
@@ -98,6 +106,7 @@ export default function App() {
         </Routes>
       </Suspense>
       <PiePagina />
+      </ProveedorCarrito>
     </ProveedorSesion>
   );
 }
